@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 export default function AutoComp() {
   const BACKEND = "https://dummyjson.com/recipes/search?q=";
   const [text, setText] = useState("");
+  const [cacheData, setCacheData] = useState({});
 
   const [filterArray, setFilterArray] = useState([]);
 
@@ -11,18 +12,38 @@ export default function AutoComp() {
   }
 
   async function fetchData() {
+    if (text === "") {
+      return;
+    }
+    if (cacheData[text]) {
+      console.log("CACHED RESULT: ", cacheData[text]);
+      setFilterArray(cacheData[text]);
+      return;
+    }
     try {
       const result = await fetch(BACKEND + text);
       const data = await result.json();
       setFilterArray(data.recipes);
+      setCacheData((prev) => {
+        return { ...prev, [text]: data.recipes };
+      });
     } catch (e) {
       console.log("error fetching data ", e);
     }
+
+    console.log("CACHED: ", text);
   }
 
   useEffect(() => {
-    fetchData();
+    const timeoutId = setTimeout(() => {
+      fetchData();
+    }, 1000);
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
   }, [text]);
+
   return (
     <div className="auto-complete-container">
       <input
