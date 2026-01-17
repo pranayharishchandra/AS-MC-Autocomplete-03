@@ -1,0 +1,31 @@
+.App {
+  font-family: sans-serif;
+}
+
+.auto-complete-container {
+  width: 50vw;
+  margin: auto;
+}
+
+.result-container .input-search {
+  with: 100%;
+}
+
+.result-container {
+  height: 50vh;
+  border: 1px solid black;
+  overflow: scroll;
+}
+
+.result {
+  margin: 2px;
+  padding 2px;
+  cursor: pointer;
+}
+
+.result: :hover {
+  background: aqua;
+}
+
+
+
